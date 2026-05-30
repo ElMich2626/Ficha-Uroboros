@@ -84,6 +84,7 @@
       }
       .field-xl {
         height: 80px;
+        font-size: 9px;
       }
 
       /* ── LABEL ── */
@@ -394,6 +395,16 @@
         grid-template-columns: 1fr 1fr;
         gap: 10px;
       }
+
+      input[type="text"],
+      textarea {
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        padding: 4px 8px;
+        font-family: "Cinzel", serif;
+        font-size: 12px;
+        outline: none;
+      }
     </style>
   </head>
   <body>
@@ -404,11 +415,11 @@
         <div class="header-left">
           <div>
             <span class="lbl">Nombre:</span>
-            <div class="field"></div>
+            <input class="field" type="text" />
           </div>
           <div>
             <span class="lbl">Alineamiento:</span>
-            <div class="field"></div>
+            <input type="text" class="field" />
           </div>
           <div>
             <span class="lbl">Especie:</span>
@@ -449,14 +460,14 @@
             >
               <div class="level-row">
                 <span>Nivel</span>
-                <div class="field"></div>
+                <input type="text" class="field" />
               </div>
               <div
                 class="exp-row"
                 style="flex-direction: column; align-items: center"
               >
                 <span>Experiencia</span>
-                <div class="field"></div>
+                <input type="text" class="field" />
               </div>
             </div>
           </div>
@@ -465,11 +476,11 @@
         <div class="header-right">
           <div>
             <span class="lbl">Gremio:</span>
-            <div class="field"></div>
+            <input type="text" class="field" />
           </div>
           <div>
             <span class="lbl">Nación:</span>
-            <div class="field"></div>
+            <input type="text" class="field" />
           </div>
           <div>
             <span class="lbl">Clase:</span>
@@ -487,14 +498,14 @@
         <div class="col-left">
           <div class="rasgos-box">
             <span class="lbl">Rasgos:</span>
-            <div class="field"></div>
-            <div class="field"></div>
-            <div class="field"></div>
-            <div class="field"></div>
+            <input type="text" class="field" />
+            <input type="text" class="field" />
+            <input type="text" class="field" />
+            <input type="text" class="field" />
           </div>
           <div class="trasfondo-box">
             <span class="lbl">Trasfondo:</span>
-            <div
+            <textarea
               class="field-xl"
               style="
                 flex: 1;
@@ -502,8 +513,10 @@
                 background: #fff;
                 border: 1px solid #ccc;
                 border-radius: 2px;
+                resize: none;
+                width: 100%;
               "
-            ></div>
+            ></textarea>
           </div>
           <div class="elemento-box">
             <span class="lbl">Elemento:</span>
@@ -521,7 +534,7 @@
 
         <!-- CENTER -->
         <div class="col-center">
-          <div class="portrait-area">retrato</div>
+          <div class="portrait-area" id="portraitArea">retrato</div>
         </div>
 
         <!-- RIGHT STATS -->
@@ -547,12 +560,12 @@
             <div class="stat-group">
               <div class="stat-main">
                 <span>Vitalidad:</span>
-                <div class="field"></div>
+                <input type="text" class="field" />
               </div>
               <ul>
                 <div class="substat-row">
                   <li><span class="lbl-inline">Sis. Inmune</span></li>
-                  <div class="field"></div>
+                  <input type="text" class="field" />
                 </div>
               </ul>
             </div>
@@ -560,20 +573,20 @@
             <div class="stat-group" style="margin-top: 4px">
               <div class="stat-main">
                 <span>Alma:</span>
-                <div class="field"></div>
+                <input type="text" class="field" />
               </div>
               <ul>
                 <div class="substat-row">
                   <li><span class="lbl-inline">Percepción</span></li>
-                  <div class="field"></div>
+                  <input type="text" class="field" />
                 </div>
                 <div class="substat-row">
                   <li><span class="lbl-inline">Supervivencia</span></li>
-                  <div class="field"></div>
+                  <input type="text" class="field" />
                 </div>
                 <div class="substat-row">
                   <li><span class="lbl-inline">Encanto</span></li>
-                  <div class="field"></div>
+                  <input type="text" class="field" />
                 </div>
               </ul>
             </div>
@@ -581,16 +594,16 @@
             <div class="stat-group" style="margin-top: 4px">
               <div class="stat-main">
                 <span>Cuerpo:</span>
-                <div class="field"></div>
+                <input type="text" class="field" />
               </div>
               <ul>
                 <div class="substat-row">
                   <li><span class="lbl-inline">Fuerza</span></li>
-                  <div class="field"></div>
+                  <input type="text" class="field" />
                 </div>
                 <div class="substat-row">
                   <li><span class="lbl-inline">Atletismo</span></li>
-                  <div class="field"></div>
+                  <input type="text" class="field" />
                 </div>
               </ul>
             </div>
@@ -598,20 +611,20 @@
             <div class="stat-group" style="margin-top: 4px">
               <div class="stat-main">
                 <span>Mente:</span>
-                <div class="field"></div>
+                <input type="text" class="field" />
               </div>
               <ul>
                 <div class="substat-row">
                   <li><span class="lbl-inline">Erudición</span></li>
-                  <div class="field"></div>
+                  <input type="text" class="field" />
                 </div>
                 <div class="substat-row">
                   <li><span class="lbl-inline">Manipulación</span></li>
-                  <div class="field"></div>
+                  <input type="text" class="field" />
                 </div>
                 <div class="substat-row">
                   <li><span class="lbl-inline">Subterfugio</span></li>
-                  <div class="field"></div>
+                  <input type="text" class="field" />
                 </div>
               </ul>
             </div>
@@ -619,16 +632,16 @@
             <div class="stat-group" style="margin-top: 4px">
               <div class="stat-main">
                 <span>Stamina:</span>
-                <div class="field"></div>
+                <input type="text" class="field" />
               </div>
               <ul>
                 <div class="substat-row">
                   <li><span class="lbl-inline">Defensa</span></li>
-                  <div class="field"></div>
+                  <input type="text" class="field" />
                 </div>
                 <div class="substat-row">
                   <li><span class="lbl-inline">Resistencia</span></li>
-                  <div class="field"></div>
+                  <input type="text" class="field" />
                 </div>
               </ul>
             </div>
@@ -636,24 +649,24 @@
             <div class="stat-group" style="margin-top: 4px">
               <div class="stat-main">
                 <span>Destreza:</span>
-                <div class="field"></div>
+                <input type="text" class="field" />
               </div>
               <ul>
                 <div class="substat-row">
                   <li><span class="lbl-inline">Acrobacia</span></li>
-                  <div class="field"></div>
+                  <input type="text" class="field" />
                 </div>
                 <div class="substat-row">
                   <li><span class="lbl-inline">Juego de manos</span></li>
-                  <div class="field"></div>
+                  <input type="text" class="field" />
                 </div>
                 <div class="substat-row">
                   <li><span class="lbl-inline">Sigilo</span></li>
-                  <div class="field"></div>
+                  <input type="text" class="field" />
                 </div>
                 <div class="substat-row">
                   <li><span class="lbl-inline">Esquivar</span></li>
-                  <div class="field"></div>
+                  <input type="text" class="field" />
                 </div>
               </ul>
             </div>
@@ -671,69 +684,73 @@
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
-              <div
+              <textarea
                 class="field"
                 style="
                   height: 44px;
                   background: #fff;
                   border: 1px solid #ccc;
                   border-radius: 2px;
+                  font-size: 9px;
                 "
-              ></div>
+              ></textarea>
             </div>
           </div>
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
-              <div
+              <textarea
                 class="field"
                 style="
                   height: 44px;
                   background: #fff;
                   border: 1px solid #ccc;
                   border-radius: 2px;
+                  font-size: 9px;
                 "
-              ></div>
+              ></textarea>
             </div>
           </div>
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
-              <div
+              <textarea
                 class="field"
                 style="
                   height: 44px;
                   background: #fff;
                   border: 1px solid #ccc;
                   border-radius: 2px;
+                  font-size: 9px;
                 "
-              ></div>
+              ></textarea>
             </div>
           </div>
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
-              <div
+              <textarea
                 class="field"
                 style="
                   height: 44px;
                   background: #fff;
                   border: 1px solid #ccc;
                   border-radius: 2px;
+                  font-size: 9px;
                 "
-              ></div>
+              ></textarea>
             </div>
           </div>
         </div>
@@ -746,69 +763,73 @@
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
-              <div
+              <textarea
                 class="field"
                 style="
                   height: 44px;
                   background: #fff;
                   border: 1px solid #ccc;
                   border-radius: 2px;
+                  font-size: 9px;
                 "
-              ></div>
+              ></textarea>
             </div>
           </div>
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
-              <div
+              <textarea
                 class="field"
                 style="
                   height: 44px;
                   background: #fff;
                   border: 1px solid #ccc;
                   border-radius: 2px;
+                  font-size: 9px;
                 "
-              ></div>
+              ></textarea>
             </div>
           </div>
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
-              <div
+              <textarea
                 class="field"
                 style="
                   height: 44px;
                   background: #fff;
                   border: 1px solid #ccc;
                   border-radius: 2px;
+                  font-size: 9px;
                 "
-              ></div>
+              ></textarea>
             </div>
           </div>
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
-              <div
+              <textarea
                 class="field"
                 style="
                   height: 44px;
                   background: #fff;
                   border: 1px solid #ccc;
                   border-radius: 2px;
+                  font-size: 9px;
                 "
-              ></div>
+              ></textarea>
             </div>
           </div>
         </div>
@@ -826,7 +847,7 @@
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
               <div
@@ -843,7 +864,7 @@
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
               <div
@@ -860,7 +881,7 @@
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
               <div
@@ -877,7 +898,7 @@
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
               <div
@@ -898,7 +919,7 @@
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
               <div
@@ -915,7 +936,7 @@
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
               <div
@@ -932,7 +953,7 @@
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
               <div
@@ -949,7 +970,7 @@
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
               <div
@@ -1000,7 +1021,7 @@
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
               <div
@@ -1017,7 +1038,7 @@
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
               <div
@@ -1034,7 +1055,7 @@
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
               <div
@@ -1051,7 +1072,7 @@
           <div class="item-entry">
             <div class="item-bullet">
               <div class="bullet-dot"></div>
-              <div class="field"></div>
+              <input type="text" class="field" />
             </div>
             <div class="item-desc">
               <div
@@ -1091,11 +1112,13 @@
           display: grid;
           grid-template-columns: auto 1fr auto;
           gap: 16px;
-          align-items: start;
+          align-items: stretch;
         "
       >
         <!-- Color del fondo -->
-        <div>
+        <div
+          style="display: flex; flex-direction: column; justify-content: center"
+        >
           <span class="lbl">Color del fondo</span>
           <div
             style="
@@ -1131,13 +1154,7 @@
               type="text"
               id="colorText"
               value="#5a4f6b"
-              style="
-                border: none;
-                outline: none;
-                font-family: &quot;Cinzel&quot;, serif;
-                font-size: 12px;
-                width: 70px;
-              "
+              style="border: none; width: 70px"
               oninput="
                 document.getElementById('colorPicker').value = this.value;
                 document.documentElement.style.setProperty(
@@ -1150,51 +1167,84 @@
         </div>
 
         <!-- Link imagen -->
-        <div style="display: flex; flex-direction: column; gap: 10px">
-          <div>
-            <span class="lbl">Link de la imagen para el retrato</span>
-            <input
-              type="text"
-              style="
-                width: 100%;
-                border: 1px solid #ccc;
-                border-radius: 4px;
-                padding: 4px 8px;
-                font-family: &quot;Cinzel&quot;, serif;
-                font-size: 12px;
-                outline: none;
-              "
-            />
-          </div>
+        <div
+          style="display: flex; flex-direction: column; justify-content: center"
+        >
+          <span class="lbl">Link de la imagen para el retrato</span>
+          <input
+            type="text"
+            id="portraitLink"
+            oninput="actualizarRetrato(this.value)"
+            style="width: 100%"
+          />
         </div>
 
-        <!-- Botón descargar -->
-        <div style="display: flex; align-items: center; height: 100%">
+        <!-- Botones descargar -->
+        <div style="display: flex; flex-direction: column; gap: 8px">
           <button
+            onclick="descargarHTML()"
             style="
               background: #5500ff;
               color: #fff;
               border: none;
               border-radius: 12px;
-              padding: 20px 32px;
+              padding: 12px 32px;
               font-family: &quot;Cinzel&quot;, serif;
               font-size: 16px;
               font-weight: 700;
               cursor: pointer;
-              height: 100%;
+              flex: 1;
             "
           >
-            DESCARGAR
+            DESCARGAR HTML
+          </button>
+          <button
+            onclick="descargarPNG()"
+            style="
+              background: #5500ff;
+              color: #fff;
+              border: none;
+              border-radius: 12px;
+              padding: 12px 32px;
+              font-family: &quot;Cinzel&quot;, serif;
+              font-size: 16px;
+              font-weight: 700;
+              cursor: pointer;
+              flex: 1;
+            "
+          >
+            DESCARGAR PNG
           </button>
         </div>
       </div>
     </div>
     <!-- end Options -->
     <script>
+      // Background color
       window.addEventListener("beforeunload", function (e) {
         e.preventDefault();
         e.returnValue = "";
       });
+
+      // Portrait image
+      function actualizarRetrato(url) {
+        const area = document.getElementById("portraitArea");
+        if (url.trim() === "") {
+          area.innerHTML = "retrato";
+          area.style.backgroundImage = "";
+        } else {
+          area.innerHTML = "";
+          area.style.backgroundImage = `url('${url}')`;
+          area.style.backgroundSize = "contain";
+          area.style.backgroundRepeat = "no-repeat";
+          area.style.backgroundPosition = "center";
+        }
+      }
+
+      // Download
+      function descargarHTML() {}
+
+      function descargarPNG() {}
     </script>
   </body>
 </html>
