@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UROBOROS — Lienzo del PJ</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-page: #5a4f6b;
+    --bg-section: #7a6e8a;
+    --bg-field: #ffffff;
+    --bg-panel: #8a7e9a;
+    --border-dark: #3a3048;
+    --border-mid: #4a3f5a;
+    --text-dark: #1a1428;
+    --text-label: #1a1428;
+    --text-white: #f0ece8;
+    --accent: #3a3048;
+    --field-h: 22px;
+    --radius: 8px;
+  }
+
+  body {
+    background: #3a3048;
+    font-family: 'Crimson Text', Georgia, serif;
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 16px 48px;
+  }
+
+  /* ── PAGE ── */
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: var(--bg-page);
+    border-radius: 4px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  }
+
+  /* ── FIELD ── */
+  .field {
+    background: var(--bg-field);
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    height: var(--field-h);
+    width: 100%;
+  }
+
+  .field-tall { height: 36px; }
+  .field-xl   { height: 80px; }
+
+  /* ── LABEL ── */
+  .lbl {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--text-label);
+    display: block;
+    margin-bottom: 2px;
+    text-decoration: underline;
+  }
+
+  .lbl-inline {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--text-label);
+  }
+
+  /* ── HEADER ROW ── */
+  .header-row {
+    background: var(--bg-section);
+    border-radius: var(--radius);
+    padding: 8px;
+
+    display: grid;
+    grid-template-columns: 1fr 140px 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+
+  .header-left, .header-right {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .header-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .logo-img {
+    width: 110px;
+    height: auto;
+    display: block;
+  }
+
+  .level-exp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .level-row, .exp-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--text-label);
+    font-weight: 700;
+  }
+
+  .level-row .field { width: 36px; }
+  .exp-row .field   { width: 80px; }
+
+  /* ── TITLE ── */
+  .page-title {
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    color: var(--text-label);
+    text-align: center;
+    text-shadow: 1px 1px 0 rgba(255,255,255,0.15);
+    margin: 4px 0;
+  }
+
+  /* ── MAIN BODY ── */
+  .body-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 190px;
+    gap: 10px;
+    flex: 1;
+  }
+
+  /* LEFT COLUMN */
+  .col-left { display: flex; flex-direction: column; gap: 8px; }
+
+  .rasgos-box {
+    background: var(--bg-section);
+    border-radius: var(--radius);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .trasfondo-box {
+    background: var(--bg-section);
+    border-radius: var(--radius);
+    padding: 8px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .trasfondo-box .field-xl { flex: 1; min-height: 100px; }
+
+  .elemento-box {
+    background: var(--bg-section);
+    border-radius: var(--radius);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* CENTER COLUMN - portrait area */
+  .col-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .portrait-area {
+    width: 100%;
+    flex: 1;
+    background: var(--bg-section);
+    border-radius: var(--radius);
+    border: 2px dashed var(--border-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.25);
+    font-size: 13px;
+    font-style: italic;
+    min-height: 340px;
+  }
+
+  /* RIGHT COLUMN - stats */
+  .col-right { display: flex; flex-direction: column; gap: 6px; }
+
+  .stat-panel {
+    background: var(--bg-section);
+    border-radius: var(--radius);
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .combat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .combat-row .lbl-inline { white-space: nowrap; }
+  .combat-row .field { width: 80px; flex-shrink: 0; }
+
+  .stat-group { display: flex; flex-direction: column; gap: 3px; }
+
+  .stat-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .stat-main span {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-label);
+  }
+
+  .stat-main .field { width: 60px; }
+
+  .substat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 12px;
+    gap: 4px;
+  }
+
+  .substat-row .lbl-inline {
+    font-weight: 400;
+    font-size: 11px;
+    text-decoration: none;
+  }
+
+  .substat-row .field { width: 50px; }
+
+  /* ── BOTTOM ── */
+  .bottom-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .bottom-panel {
+    background: var(--bg-section);
+    border-radius: var(--radius);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .item-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .item-bullet {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .bullet-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-dark);
+    flex-shrink: 0;
+  }
+
+  .item-bullet .field { flex: 1; }
+  .item-desc .field   { height: 44px; }
+
+  /* ── PAGE 2 ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .panel-p2 {
+    background: var(--bg-section);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .panel-p2-full {
+    background: var(--bg-section);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .panel-tall .field { height: 110px; }
+
+  .link-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ PAGE 1 ══════════════════ -->
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header-row">
+    <div class="header-left">
+      <div><span class="lbl">Nombre:</span><div class="field"></div></div>
+      <div><span class="lbl">Alineamiento:</span><div class="field"></div></div>
+      <div><span class="lbl">Especie:</span><div class="field"></div></div>
+    </div>
+
+    <div class="header-center">
+      <img src="https://github.com/Flow2015/logo/blob/master/logo03.png?raw=true" alt="Uroboros" class="logo-img" />
+      <div class="level-exp">
+        <div class="level-row"><span>Nivel</span><div class="field"></div></div>
+        <div class="exp-row"><span>Experiencia</span><div class="field"></div></div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div><span class="lbl">Gremio:</span><div class="field"></div></div>
+      <div><span class="lbl">Nación:</span><div class="field"></div></div>
+      <div><span class="lbl">Clase:</span><div class="field"></div></div>
+    </div>
+  </div>
+
+  <!-- TITLE -->
+  <div class="page-title">LIENZO DEL PJ</div>
+
+  <!-- BODY -->
+  <div class="body-row">
+
+    <!-- LEFT -->
+    <div class="col-left">
+      <div class="rasgos-box">
+        <span class="lbl">Rasgos:</span>
+        <div class="field"></div>
+        <div class="field"></div>
+        <div class="field"></div>
+        <div class="field"></div>
+      </div>
+      <div class="trasfondo-box">
+        <span class="lbl">Trasfondo:</span>
+        <div class="field-xl" style="flex:1; min-height:120px; background:#fff; border:1px solid #ccc; border-radius:2px;"></div>
+      </div>
+      <div class="elemento-box">
+        <span class="lbl">Elemento:</span>
+        <div class="field-xl" style="min-height:60px; background:#fff; border:1px solid #ccc; border-radius:2px;"></div>
+      </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="col-center">
+      <div class="portrait-area">retrato</div>
+    </div>
+
+    <!-- RIGHT STATS -->
+    <div class="col-right">
+
+      <!-- Combat -->
+      <div class="stat-panel">
+        <div class="combat-row">
+          <span class="lbl-inline">Salud:</span>
+          <div class="field"></div>
+        </div>
+        <div class="combat-row">
+          <span class="lbl-inline">Movimiento:</span>
+          <div class="field"></div>
+        </div>
+        <div class="combat-row">
+          <span class="lbl-inline">Existencia:</span>
+          <div class="field"></div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stat-panel">
+
+        <div class="stat-group">
+          <div class="stat-main"><span>Vitalidad:</span><div class="field"></div></div>
+          <ul>
+            <div class="substat-row"><li><span class="lbl-inline">Sis. Inmune</span></li><div class="field"></div></div>
+          </ul>
+        </div>
+
+        <div class="stat-group" style="margin-top:4px;">
+          <div class="stat-main"><span>Alma:</span><div class="field"></div></div>
+          <ul>
+            <div class="substat-row"><li><span class="lbl-inline">Percepción</span></li><div class="field"></div></div>
+            <div class="substat-row"><li><span class="lbl-inline">Supervivencia</span></li><div class="field"></div></div>
+            <div class="substat-row"><li><span class="lbl-inline">Encanto</span></li><div class="field"></div></div>
+          </ul>
+        </div>
+
+        <div class="stat-group" style="margin-top:4px;">
+          <div class="stat-main"><span>Cuerpo:</span><div class="field"></div></div>
+          <ul>
+            <div class="substat-row"><li><span class="lbl-inline">Fuerza</span></li><div class="field"></div></div>
+            <div class="substat-row"><li><span class="lbl-inline">Atletismo</span></li><div class="field"></div></div>
+          </ul>
+        </div>
+
+        <div class="stat-group" style="margin-top:4px;">
+          <div class="stat-main"><span>Mente:</span><div class="field"></div></div>
+          <ul>
+            <div class="substat-row"><li><span class="lbl-inline">Erudición</span></li><div class="field"></div></div>
+            <div class="substat-row"><li><span class="lbl-inline">Manipulación</span></li><div class="field"></div></div>
+            <div class="substat-row"><li><span class="lbl-inline">Subterfugio</span></li><div class="field"></div></div>
+          </ul>
+        </div>
+
+        <div class="stat-group" style="margin-top:4px;">
+          <div class="stat-main"><span>Stamina:</span><div class="field"></div></div>
+          <ul>
+            <div class="substat-row"><li><span class="lbl-inline">Defensa</span></li><div class="field"></div></div>
+            <div class="substat-row"><li><span class="lbl-inline">Resistencia</span></li><div class="field"></div></div>
+          </ul>
+        </div>
+
+        <div class="stat-group" style="margin-top:4px;">
+          <div class="stat-main"><span>Destreza:</span><div class="field"></div></div>
+          <ul>
+            <div class="substat-row"><li><span class="lbl-inline">Acrobacia</span></li><div class="field"></div></div>
+            <div class="substat-row"><li><span class="lbl-inline">Juego de manos</span></li><div class="field"></div></div>
+            <div class="substat-row"><li><span class="lbl-inline">Sigilo</span></li><div class="field"></div></div>
+            <div class="substat-row"><li><span class="lbl-inline">Esquivar</span></li><div class="field"></div></div>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- end body-row -->
+
+  <!-- BOTTOM -->
+  <div class="bottom-row">
+
+    <!-- Inventario -->
+    <div class="bottom-panel">
+      <span class="lbl">Inventario</span>
+      <!-- 4 items -->
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:44px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:44px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:44px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:44px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+    </div>
+
+    <!-- Habilidades de clase -->
+    <div class="bottom-panel">
+      <span class="lbl" style="text-align:right;">Habilidades de clase</span>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:44px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:44px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:44px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:44px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+    </div>
+
+  </div><!-- end bottom-row -->
+</div><!-- end page 1 -->
+
+
+<!-- ══════════════════ PAGE 2 ══════════════════ -->
+<div class="page">
+
+  <!-- Poderes elementales + Habilidades de especie -->
+  <div class="two-col">
+
+    <div class="panel-p2">
+      <span class="lbl">Poderes elementales</span>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:54px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:54px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:54px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:54px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+    </div>
+
+    <div class="panel-p2">
+      <span class="lbl">Habilidades de especie</span>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:54px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:54px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:54px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:54px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Link tribal + Equipo -->
+  <div class="link-row">
+
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="panel-p2">
+        <span class="lbl">Link tribal</span>
+        <div class="field" style="height:120px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div>
+      </div>
+      <div class="panel-p2">
+        <span class="lbl">Habilidad link</span>
+        <div class="field" style="height:120px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div>
+      </div>
+    </div>
+
+    <div class="panel-p2" style="border:2px dashed var(--border-mid);">
+      <span class="lbl">Equipo</span>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:54px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:54px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:54px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+      <div class="item-entry">
+        <div class="item-bullet"><div class="bullet-dot"></div><div class="field"></div></div>
+        <div class="item-desc"><div class="field" style="height:54px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Extras -->
+  <div class="panel-p2-full">
+    <span class="lbl">Extras</span>
+    <div class="field" style="height:140px;background:#fff;border:1px solid #ccc;border-radius:2px;"></div>
+  </div>
+
+</div><!-- end page 2 -->
+
+</body>
+</html>
