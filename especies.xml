@@ -1,0 +1,20 @@
+<especies>
+  <especie id="Aracne">Aracne (Hombres araña)</especie>
+  <especie id="Arío">Arpío (Hombres pajaro)</especie>
+  <especie id="Burgrim">Burgrim (Enanos topo)</especie>
+  <especie id="Caminante errante">Caminante errante (No muertos)</especie>
+  <especie id="Cartilomorfo">Cartilomorfo (Hombres pez)</especie>
+  <especie id="Colono">Colono (Humanos elementales)</especie>
+  <especie id="Demonio">Demonio</especie>
+  <especie id="Fayri">Fayri (Hadas insecto)</especie>
+  <especie id="Fungi">Fungi (Hombres hongo)</especie>
+  <especie id="Godlitodo">Godlitodo (Goblins dinosaurio)</especie>
+  <especie id="Humano">Humano</especie>
+  <especie id="Kraelok">Kraelok (Orcos reptilianos)</especie>
+  <especie id="Miacidos">Miacidos (Felinos y caninos antropomórficos)</especie>
+  <especie id="Mingar">Mingar (Gigantes elementales)</especie>
+  <especie id="Omnikai">Omnikai (Humanos elementales)</especie>
+  <especie id="Sylvarum">Sylvarum (Humanoides arbóreos)</especie>
+  <especie id="Tritón">Tritón (Anfibios antropomórficos)</especie>
+  <especie id="Vampiro">Vampiro</especie>
+</especies>
